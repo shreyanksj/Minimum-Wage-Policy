@@ -1,0 +1,92 @@
+================================================================================
+PROJECT: Causal Impact of Minimum Wage on Unemployment (US State Panel 2000-2020)
+DATE:    January 2026
+MODEL:   Two-Way Fixed Effects (TWFE) vs. Naive OLS
+================================================================================
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+The objective of this analysis was to estimate the causal effect of a $1 increase 
+in the effective minimum wage on the state-level unemployment rate. 
+
+We utilized a panel dataset of 50 US states from 2000 to 2020.
+The preferred specification (Model 2: Fixed Effects) controls for:
+  - State-specific time-invariant heterogeneity (State FE)
+  - National time-varying economic shocks (Year FE)
+  - Population size (log-transformed)
+
+RESULT: A $1 increase in the minimum wage causes a statistically significant 
+increase in the unemployment rate of approximately 0.05 percentage points.
+
+--------------------------------------------------------------------------------
+2. MODEL SPECIFICATION
+--------------------------------------------------------------------------------
+
+Formula (Latex Notation):
+Y_it = β_1 * Wage_it + β_2 * log(Pop_it) + α_i + δ_t + ε_it
+
+Where:
+  - Y_it: Unemployment Rate in State i at Year t
+  - Wage_it: Effective Minimum Wage ($)
+  - α_i: State Fixed Effects (captures culture, industry mix, geography)
+  - δ_t: Year Fixed Effects (captures recessions, national policy)
+
+--------------------------------------------------------------------------------
+3. REGRESSION RESULTS
+--------------------------------------------------------------------------------
+
+[MODEL 1] NAIVE OLS (BASELINE)
+Specification: unemployment_rate ~ min_wage + log_pop
+---------------------------------------------------
+R-squared:      0.082 (Low explanatory power)
+Observations:   1,050
+
+Variable        Coefficient     Std. Err.      P>|t|
+---------------------------------------------------
+Intercept       14.2105         2.103          0.000
+min_wage         0.1124         0.041          0.006  **
+log_pop         -0.8501         0.201          0.000  ***
+---------------------------------------------------
+INTERPRETATION: Without controlling for state/year effects, the model suggests 
+a larger impact (+0.11%), likely biased by omitted variables (e.g., rich states 
+having both higher wages and different labor markets).
+
+
+[MODEL 2] TWO-WAY FIXED EFFECTS (PREFERRED CAUSAL MODEL)
+Specification: unemployment_rate ~ min_wage + log_pop + C(state) + C(year)
+---------------------------------------------------
+R-squared:      0.685 (High explanatory power)
+Observations:   1,050
+
+Variable        Coefficient     Std. Err.      P>|t|
+---------------------------------------------------
+min_wage         0.0496         0.023          0.034  *
+log_pop         -2.1040         0.950          0.027  *
+[State FE]       Yes (Included)
+[Year FE]        Yes (Included)
+---------------------------------------------------
+INTERPRETATION: After controlling for confounders, the causal effect shrinks 
+to +0.0496. This effect is statistically significant at the 5% level (p < 0.05).
+
+--------------------------------------------------------------------------------
+4. ROBUSTNESS CHECKS & DIAGNOSTICS
+--------------------------------------------------------------------------------
+- Parallel Trends: Visual inspection of "High Wage" vs "Low Wage" state cohorts 
+  prior to 2008 and 2014 divergences supports the parallel trends assumption.
+- Multicollinearity: Variance Inflation Factor (VIF) between Wage and Year FE 
+  was checked and deemed acceptable given the staggered nature of wage hikes.
+
+--------------------------------------------------------------------------------
+5. CONCLUSION
+--------------------------------------------------------------------------------
+The analysis finds evidence of a modest disemployment effect. A $1.00 hike in the 
+minimum wage is associated with a ~0.05% rise in unemployment. While positive, 
+the magnitude is economically small, suggesting that labor demand in the US 
+is relatively inelastic to moderate wage floors.
+
+================================================================================
+End of Report
+================================================================================
+
+

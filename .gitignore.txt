@@ -1,0 +1,8 @@
+# Ignore Data Files (users should download raw data themselves)
+data/raw/*.csv
+data/processed/*.csv
+
+# Ignore System Files
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
